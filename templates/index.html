@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DevOps Task Tracker</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f7;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            max-width: 500px;
+            margin: auto;
+            border-radius: 12px;
+        }
+
+        input {
+            padding: 12px;
+            width: 60%;
+        }
+
+        button {
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        li {
+            list-style: none;
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        a {
+            margin: 8px;
+            text-decoration: none;
+        }
+
+        .done {
+            text-decoration: line-through;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>My Task Tracker</h1>
+    <p>Manage your daily tasks easily</p>
+
+    <form action="/add" method="POST">
+        <input type="text" name="task"
+               placeholder="Enter a task" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <h3>My Tasks</h3>
+
+    <ul>
+        {% for task in tasks %}
+        <li>
+            <span class="{{ 'done' if task.completed else '' }}">
+                {{ task.name }}
+            </span>
+
+            <a href="/complete/{{ task.id }}">
+                {% if task.completed %}Undo{% else %}Complete{% endif %}
+            </a>
+
+            <a href="/delete/{{ task.id }}">Delete</a>
+        </li>
+        {% else %}
+        <p>No tasks yet. Add your first task!</p>
+        {% endfor %}
+    </ul>
+</div>
+</body>
+</html>
